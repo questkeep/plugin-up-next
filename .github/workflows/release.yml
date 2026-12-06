@@ -1,0 +1,32 @@
+name: Release
+
+# Manual "Release" button. Turns the pending changesets in `.changeset/` into a version, builds and
+# packs the plugin, commits the version bump to main, tags it, publishes a GitHub release and opens
+# the registry pull request. The steps are questkeep/workflows' reusable plugin-release workflow;
+# see docs/RELEASING.md.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: compute the version, build and pack, but commit, tag and publish nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: questkeep/workflows/.github/workflows/plugin-release.yml@main
+    permissions:
+      contents: write
+    # PLUGIN_RELEASE_APP_PRIVATE_KEY (with the variable PLUGIN_RELEASE_APP_ID) or REGISTRY_TOKEN
+    # open the registry pull request; without them the release notes carry the entry to paste.
+    secrets: inherit
+    with:
+      dry_run: ${{ inputs.dry_run }}
+      app-id: ${{ vars.PLUGIN_RELEASE_APP_ID }}

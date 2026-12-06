@@ -1,0 +1,24 @@
+{
+  "id": "up-next",
+  "name": "Up next",
+  "version": "0.1.0",
+  "description": "A play-next list for Questkeep: add games from their menu, order them by drag and drop, and see their status at a glance.",
+  "author": "Marc Schmidt",
+  "icon": "icon.svg",
+  "apiVersion": 1,
+  "extension": {
+    "main": "main.js",
+    "styles": [
+      "style.css"
+    ],
+    "settings": [
+      {
+        "key": "titleBarButton",
+        "label": "Show the title bar button",
+        "hint": "The button shows how many games are queued and opens a short list of them.",
+        "type": "toggle",
+        "default": true
+      }
+    ]
+  }
+}

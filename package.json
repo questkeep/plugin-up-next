@@ -1,0 +1,18 @@
+{
+  "name": "up-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Release tooling of the Up next Questkeep plugin (Node 26).",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "changeset": "questkeep-changeset",
+    "pack": "node scripts/pack.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "devDependencies": {
+    "@questkeep/changeset": "^1.0.0"
+  }
+}

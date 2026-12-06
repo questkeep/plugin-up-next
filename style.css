@@ -1,0 +1,244 @@
+/*
+ * Styles of the Up next extension. Every color, size and space comes from the app's --qk-*
+ * variables, so the page follows every theme; class names start with the plugin id.
+ */
+.up-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qk-space-3);
+  padding: var(--qk-space-4);
+  max-width: 56rem;
+}
+.up-next__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--qk-space-3);
+}
+.up-next__intro {
+  margin: 0;
+}
+.up-next__add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qk-space-1);
+  flex: none;
+}
+.up-next__search {
+  width: 100%;
+}
+.up-next__results {
+  list-style: none;
+  margin: var(--qk-space-2) 0 0;
+  padding: 0;
+  max-height: 20rem;
+  overflow-y: auto;
+}
+.up-next__result {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--qk-space-2);
+  width: 100%;
+  padding: var(--qk-space-1) var(--qk-space-2);
+  border-radius: var(--qk-radius-sm);
+  cursor: pointer;
+}
+.up-next__game-icon {
+  display: inline-flex;
+  flex: none;
+}
+.up-next__result span:nth-child(2) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.up-next__result:hover,
+.up-next__result:focus-visible {
+  background: var(--qk-color-surface-hover);
+}
+.up-next__empty {
+  margin: var(--qk-space-4) 0;
+  text-align: center;
+  color: var(--qk-color-text-muted);
+}
+.up-next__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qk-space-2);
+}
+.up-next__row {
+  display: flex;
+  align-items: center;
+  gap: var(--qk-space-3);
+  padding: var(--qk-space-2) var(--qk-space-3);
+  background: var(--qk-color-surface);
+  border: 1px solid var(--qk-color-border);
+  border-radius: var(--qk-radius-md);
+}
+.up-next__row--dragging {
+  opacity: 0.5;
+}
+.up-next__row--above {
+  box-shadow: 0 -2px 0 var(--qk-color-accent);
+}
+.up-next__row--below {
+  box-shadow: 0 2px 0 var(--qk-color-accent);
+}
+.up-next__index {
+  min-width: 1.5em;
+  text-align: right;
+  color: var(--qk-color-text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.up-next__grip {
+  display: inline-flex;
+  color: var(--qk-color-text-faint);
+  cursor: grab;
+}
+.up-next__icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+}
+.up-next__icon svg {
+  width: 100%;
+  height: 100%;
+}
+.up-next__cover {
+  display: block;
+  width: 2.5rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: var(--qk-radius-sm);
+  flex: none;
+}
+.up-next__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.up-next__name {
+  all: unset;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--qk-font-weight-bold);
+}
+.up-next__name:hover,
+.up-next__name:focus-visible {
+  text-decoration: underline;
+}
+.up-next__meta {
+  color: var(--qk-color-text-muted);
+  font-size: var(--qk-font-size-sm);
+}
+.up-next__status {
+  display: block;
+  min-width: 9rem;
+}
+.up-next__play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qk-space-1);
+}
+
+/* The first game is the one to play next: a larger card with its description. */
+.up-next__row--first {
+  align-items: flex-start;
+  gap: var(--qk-space-4);
+  padding: var(--qk-space-4);
+  border-color: var(--qk-color-accent);
+}
+.up-next__row--first .up-next__cover {
+  width: 9rem;
+}
+.up-next__row--first .up-next__text {
+  justify-content: center;
+  gap: var(--qk-space-1);
+}
+.up-next__row--first .up-next__name {
+  font-size: var(--qk-font-size-lg);
+}
+.up-next__row--first .up-next__index,
+.up-next__row--first .up-next__grip {
+  margin-top: var(--qk-space-1);
+}
+.up-next__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--qk-space-2);
+  margin-top: var(--qk-space-3);
+}
+.up-next__row--first .up-next__text {
+  justify-content: flex-start;
+}
+.up-next__badge {
+  order: -1;
+  align-self: flex-start;
+  padding: 0 var(--qk-space-2);
+  border-radius: var(--qk-radius-pill);
+  background: var(--qk-color-accent);
+  color: var(--qk-color-accent-contrast);
+  font-size: var(--qk-font-size-xs);
+}
+.up-next__description {
+  margin: var(--qk-space-1) 0 0;
+  color: var(--qk-color-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.up-next__stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--qk-space-3);
+}
+.up-next__stat {
+  display: flex;
+  flex-direction: column;
+  padding: var(--qk-space-2) var(--qk-space-3);
+  background: var(--qk-color-surface);
+  border-radius: var(--qk-radius-md);
+}
+.up-next__stat-value {
+  font-size: var(--qk-font-size-lg);
+  font-weight: var(--qk-font-weight-bold);
+}
+
+.up-next__result--active {
+  background: var(--qk-color-surface-hover);
+}
+.up-next__popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qk-space-3);
+  margin-bottom: var(--qk-space-2);
+}
+.up-next__popup-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--qk-space-1);
+}
+.up-next__popup-row {
+  display: flex;
+  align-items: center;
+  gap: var(--qk-space-2);
+}
+.up-next__popup-row .up-next__name {
+  flex: 1;
+  min-width: 0;
+}
