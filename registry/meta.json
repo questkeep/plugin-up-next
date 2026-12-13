@@ -1,7 +1,7 @@
 {
   "id": "up-next",
   "name": "Up next",
-  "summary": "A play-next list for Questkeep: add games from their menu, order them by drag and drop, and see their status at a gla...",
+  "summary": "A play-next list for Questkeep: add games from their menu, sort them by drag and drop, and see their status at a glance.",
   "description": "A play-next list for Questkeep: add games from their menu, order them by drag and drop, and see their status at a glance.",
   "author": "Marc Schmidt",
   "repository": "https://github.com/questkeep/plugin-up-next",
