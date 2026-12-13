@@ -38,5 +38,5 @@ Never invoke `python` in scripts: on stock Windows it is a Microsoft Store stub 
 - Declare the minimum permissions. A store that reads everything (`filesystem`, `registry`) is
   reviewed hardest on its web hosts (`permissions.http`, `login.domains`): no wildcards, only the
   store's own hosts. Tokens go to the SDK's `secrets` module, never to `/data`. See
-  [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the wiki's [Plugin Manifest Reference](https://github.com/questkeep/questkeep/wiki/Plugin-Manifest-Reference).
+  [PLUGINS.md](https://github.com/questkeep/questkeep/blob/main/docs/PLUGINS.md) and the manual's [Plugin Manifest Reference](https://questkeep.github.io/developer/Plugin-Manifest-Reference).
 - Never commit `dist/`.
